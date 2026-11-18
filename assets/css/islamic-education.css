@@ -1,0 +1,52 @@
+/* Rightway v3 · islamic-education.css — page-only styles for Islamic Education. Shared parts live in base.css. */
+
+html[data-review] body[data-page="islamic-education"] .isl-faithchip[data-draft] { flex-wrap: wrap; }
+html[data-review] body[data-page="islamic-education"] .isl-faithchip[data-draft]::before { flex-basis: 100%; margin: 4px 0 2px; }
+
+.astrip .dot--faith { box-shadow: 0 0 0 1.5px var(--rw-ivory); }
+.isl-faithchip { font-weight: 600; }
+
+/* ---- what is taught ---- */
+.isl-taught { align-items: start; }
+.isl-pillar {
+  max-width: 34ch; color: var(--rw-navy);
+  font: 500 clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem)/1.35 var(--font-display); font-variation-settings: "SOFT" 100;
+}
+html[lang="ta"] .isl-pillar:not([lang="en"]) { font: 600 calc(clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem) * 0.8)/1.5 var(--font-ta-head); }
+.isl-stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2rem; }
+.isl-stages > li { padding: 1rem 1.15rem; border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.isl-stages h3 { font-size: var(--sc-t-lg); }
+.isl-note { margin-top: 1rem; }
+.isl-ask {
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem); border-radius: var(--r-xl); background: var(--rw-white);
+  box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); border-top: 4px solid var(--rw-emerald);
+}
+.isl-ask__h { font-size: var(--sc-t-h3); }
+.isl-ask__lede { margin: 0.5rem 0 1rem; color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+
+/* ---- listening room ---- */
+.isl-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem); align-items: start; }
+.isl-item { display: grid; gap: 1rem; align-content: start; }
+.isl-item__txt > * + * { margin-top: 0.5rem; }
+.isl-item__txt p { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); }
+.isl-item__txt .btn { margin-top: 1rem; }
+.isl-item--small .print { justify-self: start; }
+
+/* ---- World Arabic Day ---- */
+.isl-wad { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 1rem + 3vw, 4.5rem); align-items: start; }
+.isl-wad__pics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; justify-items: end; min-width: 0; }
+.isl-wad__now { margin-bottom: 1rem; }
+.isl-wad__now > * + * { margin-top: 0.5rem; }
+
+@media (max-width: 899.98px) {
+  .isl-wad { grid-template-columns: minmax(0, 1fr); }
+  .isl-wad__pics { justify-items: start; }
+}
+@media (max-width: 599.98px) {
+  .tband__acts .btn { width: 100%; }
+  .isl-stages { grid-template-columns: minmax(0, 1fr); }
+  body[data-page="islamic-education"] .ph { aspect-ratio: 4 / 3; }
+}
+/* finishing pass (QA D1): prints never push the phone page wider than the screen */
+.isl-item { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.isl-wad__pics > * { min-width: 0; max-width: 100%; }

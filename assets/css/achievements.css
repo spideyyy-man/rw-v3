@@ -1,0 +1,76 @@
+/* Rightway v3 · achievements.css: page-only styles. Shared parts live in base.css. */
+
+/* answer strip: "National level: Wushu · Grappling · 2023 National Science Fair. Confirmed by the school." */
+.ach-strip { gap: 8px 12px; }
+.ach-strip__lead { font: 700 16px/1.25 var(--font-text); color: var(--rw-gold-300); letter-spacing: 0.02em; }
+.ach-strip .chips { gap: 8px; }
+.ach-strip .chip .dot { box-shadow: 0 0 0 1.5px var(--rw-ivory); }
+.ach-strip__ok { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/1.25 var(--font-text); color: var(--rw-ivory); }
+.ach-strip__ok .ic { color: var(--rw-gold-300); }
+.ach-strip__upd { flex-basis: 100%; color: var(--rw-on-dark); font-size: var(--sc-t-xs); }
+
+/* filters */
+.ach-filters { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+
+/* three category blocks */
+.ach-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem); align-items: stretch; }
+.ach-card {
+  --cat: var(--cat-activity);
+  position: relative; display: flex; flex-direction: column; gap: 0.85rem; min-width: 0;
+  padding: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem) clamp(1.25rem, 1rem + 1vw, 2rem) clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+  border-radius: var(--r-xl); background: var(--rw-white); color: var(--rw-navy);
+  box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); overflow: hidden;
+}
+.ach-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--cat); }
+.ach-card--acad { --cat: var(--cat-academic); }
+.ach-card__cat { display: flex; align-items: center; gap: 10px; font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .ach-card__cat { text-transform: none; letter-spacing: 0; }
+.ach-card__h { font-size: var(--sc-t-xl); line-height: 1.12; }
+html[lang="ta"] .ach-card__h:not([lang="en"]) { font-size: calc(var(--sc-t-xl) * 0.8); }
+.ach-card__level {
+  align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px;
+  border-radius: var(--r-pill); background: var(--rw-navy); color: var(--rw-ivory); font: 600 var(--sc-t-sm)/1.25 var(--font-text);
+}
+.ach-card__p { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+.ach-card__ok { display: inline-flex; align-items: center; gap: 8px; color: var(--rw-emerald); font: 600 var(--sc-t-xs)/1.35 var(--font-text); }
+.ach-card__note { color: var(--rw-ink-soft); font-size: var(--sc-t-xs); }
+.ach-card__acts { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--rw-hair); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.ach-card__acts .link-arrow { font-size: var(--sc-t-sm); }
+.ach-card__acts .btn--quiet { margin-right: -0.75rem; }
+
+/* per-achievement entries (hidden until the school supplies them; review mode shows the skeleton) */
+.ach-entries { display: grid; gap: 0.75rem; }
+.ach-entry { display: grid; gap: 0.6rem; padding: 0.9rem 1rem 1rem; border-radius: var(--r-md); background: var(--rw-ivory); box-shadow: 0 0 0 1px var(--rw-hair); }
+.ach-entry__ver { display: inline-flex; align-items: center; gap: 6px; color: var(--rw-emerald); font: 600 var(--sc-t-xs)/1.35 var(--font-text); }
+.ach-entry__dl { margin: 0; display: grid; }
+.ach-entry__dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rw-hair); font-size: var(--sc-t-xs); line-height: 1.4; }
+.ach-entry__dl dt { font-weight: 700; color: var(--rw-navy); }
+.ach-entry__dl dd { margin: 0; color: var(--rw-ink-soft); }
+.ach-entry .ph { border-radius: var(--r-sm); }
+
+.ach-empty { margin-top: 1rem; color: var(--rw-ink-soft); }
+.ach-more { margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--rw-hair-strong); }
+.ach-more > * + * { margin-top: 0.5rem; }
+
+/* how we list them */
+#how .split { align-items: start; }
+.ach-ticks li { color: var(--rw-ink-soft); }
+.ach-review { margin-top: 1.25rem; color: var(--rw-ink-soft); font-size: var(--sc-t-xs); }
+.ach-fam { padding: clamp(1.25rem, 1rem + 1vw, 2rem); border-radius: var(--r-xl); background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); }
+.ach-fam > * + * { margin-top: 0.85rem; }
+.ach-fam__h { font-size: var(--sc-t-h3); line-height: 1.25; }
+.ach-fam p { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+.ach-fam .btn { margin-top: 1.1rem; }
+.ach-fam__alt a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; }
+
+@media (max-width: 1023.98px) {
+  .ach-cards { grid-template-columns: minmax(0, 1fr); }
+  .ach-card__h { font-size: var(--sc-t-xl); }
+}
+@media (max-width: 767.98px) {
+  .ach-strip__lead, .ach-strip__ok { font-size: 15px; }
+  .tband__acts .door { flex: 1 1 40%; }
+}
+@media (max-width: 399.98px) {
+  .ach-fam__alt a { font-size: 0.875rem; gap: 6px; }
+}

@@ -1,0 +1,67 @@
+/* Rightway v3 · our-years.css — page-only styles for our-years.html. Shared parts live in base.css. */
+
+/* jump-to-year links (real links, 44px targets; not fact chips) */
+.oy-jump { margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); }
+.oy-jump ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.oy-jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--rw-navy); color: var(--rw-navy); text-decoration: none;
+  font: 600 var(--sc-t-sm)/1 var(--font-text); font-variant-numeric: lining-nums tabular-nums;
+}
+.oy-jump a:hover { background: var(--rw-navy); color: var(--rw-ivory); }
+
+/* one school year: year rail on the left (sticky on laptops), items on the right */
+.oy-year { scroll-margin-top: var(--hdr-h); }
+.oy-year__grid { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 1rem + 3vw, 4.5rem); align-items: start; }
+.oy-year__head { position: sticky; top: calc(var(--hdr-h) + 24px); padding-top: 0.75rem; border-top: 3px solid var(--rw-navy); }
+.oy-year__y { font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.oy-year__note { margin-top: 0.75rem; font: 700 var(--sc-t-xs)/1.35 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+.oy-year__note .plate { letter-spacing: 0; text-transform: none; }
+.oy-year__note--era { display: inline-block; padding: 6px 10px; border-radius: 6px; background: var(--rw-night); color: var(--rw-ivory); letter-spacing: 0; text-transform: none; font-weight: 600; }
+html[lang="ta"] .oy-year__note { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; }
+
+/* items: two prints a row on laptops (each print ≤ 360px + mat) */
+.oy-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24.625rem), 1fr)); gap: clamp(2rem, 1.5rem + 1.5vw, 3rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem); align-items: start; }
+.oy-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0; }
+.oy-item > figure { margin: 0; }
+.oy-item__txt > * + * { margin-top: 0.4rem; }
+.oy-item__h { font-size: var(--sc-t-h3); line-height: 1.25; }
+.oy-item__p { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; max-width: 40ch; }
+.oy-item__small { font-size: var(--sc-t-xs); color: var(--rw-ink-soft); max-width: 40ch; }
+.oy-item__link { margin-top: 0.75rem !important; }
+.oy-item .plate { margin-top: 0.6rem; }
+.oy-listen { display: grid; gap: 0.6rem; justify-items: start; margin-top: 0.9rem !important; }
+
+/* text-only entry (V08: listed here, played only on Islamic Education) */
+.oy-item--text { padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); border-left: 4px solid var(--cat-faith); }
+.sec--sand .oy-item--text { background: var(--rw-white); }
+
+/* "being filmed now" and "founded" panels */
+.oy-now { grid-column: 1 / -1; display: grid; gap: 1rem; justify-items: start; max-width: 44rem; }
+.oy-now__p { font-size: var(--sc-t-lg); line-height: 1.55; color: var(--rw-ink-soft); max-width: 46ch; }
+.oy-now .oy-ph { width: 100%; }
+.oy-founded { padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.oy-founded .oy-now__p { font-size: var(--sc-t-base); }
+.oy-gap { grid-column: 1 / -1; }
+
+/* about this page */
+.oy-care { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.5rem 4rem; align-items: start; }
+.oy-care .sec__head { margin-bottom: 0; }
+.oy-care__list li { color: var(--rw-ink-soft); }
+
+@media (max-width: 899.98px) {
+  .oy-year__grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .oy-items { grid-template-columns: minmax(0, 1fr); }
+  .oy-year__head { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; }
+  .oy-year__note { margin-top: 0; }
+  .oy-care { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599.98px) {
+  .oy-jump ul { gap: 6px; }
+  .oy-jump a { padding: 0 14px; }
+}
+
+/* film posters cropped like their print (our-years.js) */
+
+/* long Tamil words never push the page wider */
+body[data-page="our-years"] main :is(h1, h2, h3) { overflow-wrap: break-word; }

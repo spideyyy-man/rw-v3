@@ -1,0 +1,59 @@
+/* Rightway v3 · faculty.css — page-only styles for faculty.html. Shared parts live in base.css. */
+
+/* title band: numbers card */
+.fac-card { width: 22rem; max-width: 100%; padding: 1.5rem; border-radius: var(--r-xl); background: var(--rw-navy); color: var(--rw-ivory); box-shadow: var(--e3); }
+.fac-card__dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0.9rem 0 0; }
+.fac-card__dl > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 0.9rem 0; border-top: 1px solid rgb(250 249 245 / .18); }
+.fac-card__dl > div:nth-child(2) { padding-left: 1.25rem; border-left: 1px solid rgb(250 249 245 / .18); }
+.fac-card__wide { grid-column: 1 / -1; }
+.fac-card__dl dd { margin: 0; font: 600 clamp(2rem, 1.6rem + 1.4vw, 2.75rem)/1 var(--font-display); font-variation-settings: "SOFT" 100; color: var(--rw-ivory); font-variant-numeric: lining-nums; }
+.fac-card__dl dt { color: var(--rw-on-dark); font-size: 0.9375rem; font-weight: 600; }
+
+/* leadership cards */
+.fac-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; align-items: stretch; }
+.fac-person {
+  position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  border-radius: var(--r-lg); background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair);
+}
+.fac-person--lead { border-top: 4px solid var(--rw-gold); }
+.fac-person__role { font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .fac-person__role { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; }
+.fac-person__name { font-size: var(--sc-t-xl); line-height: 1.15; }
+.fac-person__org { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.5; }
+.fac-person__more { margin-top: 0.75rem; }
+.fac-person .fac-ph { width: min(100%, 14rem); margin-bottom: 0.9rem; border-radius: var(--r-md); }
+.fac-person__still { margin-top: 1rem; }
+.fac-person__still:not(:has(figure:not([hidden]))) { display: none; }
+
+/* teachers */
+.fac-teach { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.5rem 3.5rem; align-items: end; }
+.fac-teach .sec__head { margin-bottom: 0; }
+.fac-reach { display: flex; gap: 1rem; align-items: flex-start; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.fac-reach > .ic { flex: none; color: var(--rw-navy); margin-top: 2px; }
+.fac-reach__h { font-size: var(--sc-t-h3); line-height: 1.25; margin-bottom: 0.4rem; }
+.fac-reach p { color: var(--rw-ink-soft); line-height: 1.55; }
+.fac-reach a { font-weight: 700; white-space: nowrap; }
+.fac-list { margin-top: 2.5rem; }
+.fac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.fac-teacher { padding: 1rem 1.15rem; border-radius: var(--r-md); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.fac-teacher__name { font-weight: 700; }
+.fac-teacher__sub { color: var(--rw-ink-soft); font-size: var(--sc-t-xs); }
+.fac-ph-wide { margin-top: 2rem; max-width: 40rem; border-radius: var(--r-md); }
+.fac-work { margin-top: 1.5rem; }
+
+/* one teacher's voice */
+.fac-voice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; }
+.fac-voice > div > * + * { margin-top: 0.75rem; }
+.fac-quote { margin: 1rem 0 0; font: 600 var(--sc-t-xl)/1.3 var(--font-display); font-variation-settings: "SOFT" 100; color: var(--rw-navy); }
+.fac-quote__by { color: var(--rw-ink-soft); font-weight: 600; }
+
+/* long Tamil words never push the page wider */
+body[data-page="faculty"] main :is(h1, h2, h3) { overflow-wrap: break-word; }
+
+@media (max-width: 899.98px) {
+  .tband__grid .fac-card { width: 100%; }
+  .fac-teach, .fac-voice { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599.98px) {
+  .tband__acts .btn { width: 100%; }
+}

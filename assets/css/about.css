@@ -1,0 +1,104 @@
+/* Rightway v3 · about.css — page-only styles for about.html. Shared parts live in base.css. */
+
+/* title band: "Our name today" card */
+.about-card {
+  width: 23rem; max-width: 100%; padding: 1.5rem 1.5rem 1.6rem; border-radius: var(--r-xl);
+  background: var(--rw-navy); color: var(--rw-ivory); box-shadow: var(--e3);
+}
+.about-card > * + * { margin-top: 0.6rem; }
+.about-card__name { font: 600 1.75rem/1.1 var(--font-display); font-variation-settings: "SOFT" 100; color: var(--rw-ivory); letter-spacing: -0.01em; }
+.about-card__name span { display: block; margin-top: 6px; font: 700 0.875rem/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-on-dark); }
+.about-card__p { color: var(--rw-on-dark); font-size: 1rem; line-height: 1.55; }
+
+/* who we are: facts list + stat tiles */
+.about-who { align-items: start; }
+.about-facts { max-width: 40rem; }
+.about-facts dd { color: var(--rw-ink-soft); }
+.about-supply { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.about-supply:not(:has(> :not([hidden]))) { display: none; }
+.about-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; align-self: start; }
+.about-stat {
+  display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.5rem; min-height: 9.5rem;
+  padding: 1.4rem 1.4rem 1.25rem; border-radius: var(--r-lg); background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair);
+}
+.about-stat dd { margin: 0; font: 600 clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem)/1 var(--font-display); font-variation-settings: "SOFT" 100; color: var(--rw-navy); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.about-stat dt { font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .about-stat dt { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; }
+.about-stat:first-child { background: var(--rw-navy); box-shadow: none; }
+.about-stat:first-child dd { color: var(--rw-ivory); }
+.about-stat:first-child dt { color: var(--rw-gold-300); }
+
+/* name and curriculum */
+.about-now { gap: 1rem; }
+.about-now__card { border-top: 4px solid var(--rw-gold); }
+.about-now__card h3 { font-size: var(--sc-t-xl); line-height: 1.2; }
+.about-now__card .soft { color: var(--rw-ink-soft); }
+.about-quote { margin: 1.5rem 0 0; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); max-width: 52rem; }
+.about-quote blockquote { margin: 0; font: 600 var(--sc-t-xl)/1.3 var(--font-display); font-variation-settings: "SOFT" 100; color: var(--rw-navy); }
+.about-quote figcaption { margin-top: 1rem; font-weight: 600; color: var(--rw-ink-soft); }
+.about-move { margin-top: 1.5rem; max-width: 46rem; }
+.about-move > div { grid-template-columns: minmax(14rem, 0.5fr) 1fr; }
+.about-decide { margin-top: 1.5rem; }
+
+/* correspondent */
+.about-corr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; }
+.about-corr .sec__head { margin-bottom: 0; }
+.about-person { padding: 1.75rem 1.75rem 1.75rem 2rem; border-radius: var(--r-lg); background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); border-left: 4px solid var(--rw-gold); }
+.about-person__name { font: 600 var(--sc-t-xl)/1.15 var(--font-display); font-variation-settings: "SOFT" 100; color: var(--rw-navy); }
+.about-person__role { margin-top: 0.5rem; color: var(--rw-ink-soft); font-weight: 600; font-size: var(--sc-t-sm); }
+.about-person__more { margin-top: 1.25rem; }
+.about-corr__media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; align-items: start; margin-top: 2rem; }
+.about-corr__media:not(:has(:is(.ph, .about-film-note, figure):not([hidden]))) { display: none; }
+.about-corr__print:not(:has(figure:not([hidden]))) { display: none; }
+.about-film-note { font-weight: 600; }
+.about-recog { font-weight: 600; }
+
+/* rooted in Tamil Nadu */
+.about-tn { align-items: center; }
+.about-listen { display: grid; justify-items: start; gap: 0.75rem; margin-bottom: 1.5rem; }
+.about-listen__note { font-size: var(--sc-t-xs); color: var(--rw-ink-soft); max-width: 44ch; }
+.about-archive { margin-top: 0; border-top: 0; padding-top: 0; justify-self: end; }
+.about-tn__more .btn .dot { margin-right: 2px; }
+
+/* link cards */
+.about-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.about-link {
+  position: relative; display: flex; flex-direction: column; gap: 0.5rem; height: 100%; min-height: 9rem;
+  padding: 1.5rem 3.5rem 1.5rem 1.5rem; border-radius: var(--r-lg); background: var(--rw-white); color: var(--rw-navy); text-decoration: none;
+  box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); transition: box-shadow var(--fade) var(--ease);
+}
+.about-link:hover { box-shadow: var(--e2), 0 0 0 1px var(--rw-hair-strong); }
+.about-link__t { font: 600 var(--sc-t-h3)/1.2 var(--font-display); font-variation-settings: "SOFT" 100; }
+.about-link__d { color: var(--rw-ink-soft); line-height: 1.5; font-size: var(--sc-t-sm); }
+.about-link__arr { position: absolute; right: 1.5rem; top: 1.5rem; font-size: 1.375rem; line-height: 1; transition: translate var(--fade) var(--ease); }
+.about-link:hover .about-link__arr { translate: 4px 0; }
+.about-link:hover .about-link__t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+html[data-calm] .about-link, html[data-calm] .about-link__arr { transition: none; }
+html[data-calm] .about-link:hover .about-link__arr { translate: none; }
+
+@media (max-width: 899.98px) {
+  .tband__grid .about-card { width: 100%; }
+  .about-archive { justify-self: stretch; min-width: 0; }
+  .about-links { grid-template-columns: minmax(0, 1fr); }
+  .about-stats { margin-top: 0.5rem; }
+  .about-corr { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599.98px) {
+  .tband__acts .btn { width: 100%; }
+  .about-stat { min-height: 7.5rem; padding: 1.1rem; }
+  .about-person { padding-left: 1.1rem; }
+  .about-link { min-height: 0; }
+}
+
+/* stat values never break ("LKG–X") */
+.about-stat dd { white-space: nowrap; }
+.about-stat:last-child dd { font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); }
+@media (max-width: 599.98px) {
+  .about-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .about-facts dt { font-size: var(--sc-t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rw-gold-ink); }
+  html[lang="ta"] .about-facts dt { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; }
+}
+@media (max-width: 599.98px) { .about-move > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+
+/* long Tamil words never push the page wider */
+body[data-page="about"] main :is(h1, h2, h3) { overflow-wrap: break-word; }

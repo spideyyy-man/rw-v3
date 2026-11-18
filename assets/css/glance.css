@@ -1,0 +1,73 @@
+/* Rightway v3 · glance.css: page-only styles + print. Shared parts live in base.css. */
+
+.gl-grid { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 3vw, 4.5rem); align-items: start; }
+.gl-cardcol { position: sticky; top: calc(var(--hdr-h) + 24px); }
+
+/* the card: shared .glance-card, scoped tweaks only */
+body[data-page="glance"] .glance-card { width: 100%; }
+.gl-card .brand { display: flex; flex-direction: column; color: var(--rw-navy); text-decoration: none; }
+.gl-card .glance-card__phone a { color: var(--rw-navy); text-decoration: none; }
+.gl-card .glance-card__phone a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.gl-card__faith { margin-top: 1rem; font: 600 var(--sc-t-sm)/1.4 var(--font-display); color: var(--rw-emerald); }
+.gl-card .glance-card__facts { padding-top: 1.5rem; }
+.gl-card__logo { position: absolute; right: 1.5rem; top: 2rem; }
+html[lang="ta"] .gl-card .glance-card__facts dt { font-size: 0.9375rem; }
+
+.gl-cardnote { display: flex; align-items: center; gap: 8px; margin-top: 1rem; font: 600 var(--sc-t-xs)/1.4 var(--font-text); color: var(--rw-emerald); }
+.gl-cardacts { margin-top: 1rem; }
+.gl-small { margin-top: 0.5rem; font-size: var(--sc-t-xs); color: var(--rw-ink-soft); max-width: 44ch; }
+
+/* full facts */
+.gl-dl > div { grid-template-columns: minmax(10rem, 0.36fr) 1fr; }
+.gl-dl dt { color: var(--rw-navy); }
+.gl-dl dd { overflow-wrap: anywhere; }
+.gl-dl dd a { font-weight: 600; }
+.gl-dl .link-arrow { display: flex; width: fit-content; margin-top: 0.25rem; }
+.gl-dd-note { display: block; font-size: var(--sc-t-xs); color: var(--rw-ink-soft); margin-top: 0.15rem; }
+.gl-follow { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.gl-follow a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+/* send */
+.gl-send { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: start; }
+.gl-send .sec__head { margin-bottom: 0; }
+.gl-send__acts { margin-top: 1.5rem !important; }
+.gl-text { font-size: 1rem; }
+
+@media (max-width: 1023.98px) {
+  .gl-grid, .gl-send { grid-template-columns: minmax(0, 1fr); }
+  .gl-cardcol { position: static; max-width: 540px; }
+}
+@media (max-width: 599.98px) {
+  /* the 4:5 card holds its facts at phone width without clipping */
+  body[data-page="glance"] .glance-card { aspect-ratio: auto; min-height: 0; }
+  body[data-page="glance"] .glance-card__facts > div { grid-template-columns: 7.25rem 1fr; gap: 0.6rem; }
+  .gl-acts .btn, .gl-cardacts .btn, .gl-send__acts .btn { width: 100%; }
+}
+
+/* print: one tidy page, the card and the facts */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; font-size: 11pt; }
+  .hdr, .foot, .astrip, .tband__acts, .gl-noprint, .gl-cardacts, .gl-small, .rw-reviewbar { display: none !important; }
+  .tband { padding: 0 0 6mm !important; background: #fff !important; }
+  .tband h1 { font-size: 24pt; max-width: none; }
+  .tband__lede { font-size: 11pt; max-width: none; margin-top: 2mm; }
+  main > .sec { padding: 0 !important; background: #fff !important; }
+  .wrap { padding: 0 !important; max-width: none !important; }
+  .gl-grid { grid-template-columns: 78mm 1fr; gap: 8mm; }
+  .gl-cardcol { position: static; }
+  body[data-page="glance"] .glance-card { aspect-ratio: auto; box-shadow: 0 0 0 1px #c8c8c8; padding: 6mm; break-inside: avoid; border-radius: 4mm; }
+  .glance-card::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .glance-card .brand__name { font-size: 20pt; }
+  .glance-card__phone { font-size: 16pt; }
+  .glance-card__facts > div { grid-template-columns: 24mm 1fr; font-size: 9.5pt; }
+  .gl-facts .sec__head { margin-bottom: 3mm; }
+  .gl-facts .sec__head h2 { font-size: 15pt; }
+  .gl-facts .sec__lede { font-size: 9.5pt; }
+  .gl-dl > div { padding: 1.6mm 0; font-size: 9.5pt; grid-template-columns: 28mm 1fr; break-inside: avoid; }
+  .gl-dl a { color: inherit; text-decoration: none; }
+  .gl-cardnote { font-size: 9pt; }
+  .gl-dd-note { font-size: 8.5pt; }
+}
+@media (max-width: 599.98px) { .gl-dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; } }

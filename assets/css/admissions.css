@@ -1,0 +1,62 @@
+/* Rightway v3 · admissions.css — page-only styles (the reference inner page). Shared parts live in base.css. */
+
+/* title band: call card on the right (laptop), under the actions (phone) */
+.adm-call {
+  width: min(100%, 22rem); padding: 1.5rem 1.5rem 1.6rem; border-radius: var(--r-xl);
+  background: var(--rw-navy); color: var(--rw-ivory); box-shadow: var(--e3);
+}
+.adm-call > * + * { margin-top: 0.6rem; }
+/* the number is the call button: 44 px tall touch target (it was 31 px on phones) */
+.adm-call__num { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: 44px; color: var(--rw-ivory); text-decoration: none; font: 600 clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem)/1.1 var(--font-display); font-variation-settings: "SOFT" 100; font-variant-numeric: lining-nums; letter-spacing: -0.01em; }
+.adm-call__num:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.adm-call__p { color: var(--rw-on-dark); font-size: 1rem; }
+.adm-call .btn { margin-top: 1.1rem; }
+
+/* class finder section */
+.adm-years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.adm-years .card { display: flex; flex-direction: column; align-items: flex-start; }
+.adm-years .card .btn { margin-top: auto; }
+.adm-years .card > .btn { margin-top: 1rem; }
+.adm-span { margin-top: 1.25rem; font-size: var(--sc-t-xs); color: var(--rw-ink-soft); }
+#finder .finder--card { position: sticky; top: calc(var(--hdr-h) + 24px); }
+
+/* steps: hidden supply cards under the steps */
+.adm-supply { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.adm-supply:not(:has(> :not([hidden]))) { display: none; }
+
+/* enquiry section: other ways to reach */
+.adm-reach { padding: clamp(1.25rem, 1rem + 1vw, 2rem); border-radius: var(--r-xl); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.adm-reach__h { font-size: var(--sc-t-h3); line-height: 1.25; margin-bottom: 0.5rem; }
+.adm-reach__list { margin: 0; }
+.adm-reach__list > div { padding: 0.9rem 0; border-bottom: 1px solid var(--rw-hair); }
+.adm-reach__list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.adm-reach__list dt { font: 700 0.875rem/1.3 var(--font-text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .adm-reach__list dt { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; }
+.adm-reach__list dd { margin: 0.3rem 0 0; color: var(--rw-navy); line-height: 1.5; overflow-wrap: anywhere; }
+.adm-reach__list dd > * + * { margin-top: 0.4rem; }
+.adm-reach__list a { font-weight: 600; }
+.adm-reach__big { font: 600 1.5rem/1.2 var(--font-display) !important; font-variation-settings: "SOFT" 100; color: var(--rw-navy); text-decoration: none; }
+.adm-reach__note { font-size: 0.9375rem; color: var(--rw-ink-soft); }
+#enquire .split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+#enquire .adm-reach { margin-top: clamp(0rem, -1rem + 6vw, 7.25rem); }
+
+/* questions */
+.adm-faq { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
+.adm-ask { margin-top: 2.25rem; padding: 1.25rem; border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.sec--sand .adm-ask { background: var(--rw-white); }
+.adm-ask__h { font-size: var(--sc-t-lg); line-height: 1.35; margin-bottom: 0.9rem; }
+
+/* visit list */
+.adm-visit__acts { margin-top: 1.5rem; }
+#visit .numbered li { font-size: var(--sc-t-sm); }
+
+@media (max-width: 899.98px) {
+  .tband__grid .adm-call { width: 100%; }
+  #finder .finder--card { position: static; }
+  #enquire .split { grid-template-columns: minmax(0, 1fr); }
+  #enquire .adm-reach { margin-top: 0; }
+}
+@media (max-width: 599.98px) {
+  .adm-years, .adm-supply { grid-template-columns: minmax(0, 1fr); }
+  .tband__acts .btn { width: 100%; }
+}

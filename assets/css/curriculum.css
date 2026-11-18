@@ -1,0 +1,148 @@
+/* Rightway v3 · curriculum.css — page-only styles for Curriculum & Classes. Shared parts live in base.css. */
+
+
+/* ---- title band: the class ladder (LKG at the bottom, X at the top: height grows upward) ---- */
+.cur-ladder {
+  width: min(100%, 25rem); padding: 1.25rem 1.25rem 0.75rem; border-radius: var(--r-xl);
+  background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair);
+}
+.cur-ladder__h { margin-bottom: 0.4rem; }
+.cur-ladder .cur-ladder__list { position: relative; margin: 0; padding: 0 0 0 26px; list-style: none; }
+.cur-ladder__list::before { content: ""; position: absolute; left: 6px; top: 28px; bottom: 28px; width: 2px; background: var(--rw-hair-strong); }
+.cur-ladder__list > li + li { border-top: 1px solid var(--rw-hair); }
+.cur-ladder__a {
+  position: relative; display: grid; grid-template-columns: minmax(5.5rem, auto) 1fr auto; align-items: center; gap: 0.75rem;
+  min-height: 56px; padding: 0.55rem 0.25rem; color: var(--rw-navy); text-decoration: none;
+}
+.cur-ladder__a::before {
+  content: ""; position: absolute; left: -26px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%;
+  background: var(--rw-white); border: 2px solid var(--rw-navy);
+}
+.cur-ladder__list > li:first-child .cur-ladder__a::before { background: var(--rw-navy); }
+.cur-ladder__name { font: 600 1.25rem/1.2 var(--font-display); font-variation-settings: "SOFT" 100; }
+html[lang="ta"] .cur-ladder__name:not([lang="en"]) { font-family: var(--font-ta-head); font-size: 1.0625rem; }
+.cur-ladder__cls { display: flex; flex-wrap: wrap; gap: 4px; }
+.cur-ladder__cls > span {
+  display: inline-grid; place-items: center; min-width: 2.1rem; height: 26px; padding: 0 6px; border-radius: 6px;
+  background: var(--rw-sand); color: var(--rw-navy); font: 700 15px/1 var(--font-text);
+}
+.cur-ladder__a .arr { color: var(--rw-ink-soft); transition: transform 160ms; }
+.cur-ladder__a:hover .cur-ladder__name { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.cur-ladder__a:hover .arr { transform: translateX(3px); }
+.cur-ladder__a:focus-visible { outline-offset: 2px; border-radius: 8px; }
+
+/* ---- four stage tabs: cards rather than underlined tabs ---- */
+.cur-tabs__list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; overflow: visible;
+  border-bottom: 0; margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+}
+.cur-tab {
+  position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px;
+  min-height: 80px; margin: 0; padding: 0.8rem 1.15rem; white-space: normal; text-align: left;
+  border: 1.5px solid var(--rw-hair-strong); border-radius: var(--r-lg); background: var(--rw-white); color: var(--rw-navy);
+}
+.cur-tab:hover { border-color: var(--rw-navy); color: var(--rw-navy); }
+.cur-tab[aria-selected="true"] { background: var(--rw-navy); border-color: var(--rw-navy); color: var(--rw-ivory); }
+.cur-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 1.4rem; bottom: -9px; width: 16px; height: 16px; background: var(--rw-navy);
+  transform: rotate(45deg); border-radius: 2px;
+}
+.cur-tab:focus-visible { outline-offset: 3px; }
+.cur-tab__name { font: 600 1.375rem/1.15 var(--font-display); font-variation-settings: "SOFT" 100; }
+html[lang="ta"] .cur-tab__name:not([lang="en"]) { font-family: var(--font-ta-head); font-size: 1.125rem; }
+.cur-tab__cls { font: 600 15px/1.3 var(--font-text); color: var(--rw-ink-soft); }
+.cur-tab[aria-selected="true"] .cur-tab__cls { color: var(--rw-on-dark); }
+
+/* ---- a stage panel ---- */
+.cur-panel__pic { margin-bottom: 1.75rem; }
+.cur-panel__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(1.5rem, 1rem + 3vw, 4.5rem); align-items: start; }
+.cur-panel__level { font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .cur-panel__level:not([lang="en"]) { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.cur-panel__text h3 { margin-top: 0.5rem; font-size: var(--sc-t-xl); line-height: 1.15; }
+html[lang="ta"] .cur-panel__text h3:not([lang="en"]) { font-size: calc(var(--sc-t-xl) * 0.8); line-height: 1.3; }
+.cur-panel__line {
+  margin-top: 1rem; max-width: 36ch; color: var(--rw-navy);
+  font: 500 clamp(1.1875rem, 1rem + 0.8vw, 1.625rem)/1.45 var(--font-display); font-variation-settings: "SOFT" 100;
+}
+html[lang="ta"] .cur-panel__line:not([lang="en"]) { font: 400 var(--sc-t-lg)/1.75 var(--font-text); max-width: 44ch; }
+.cur-panel__classes { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.cur-panel__classes > li {
+  display: grid; place-items: center; min-width: 56px; height: 56px; padding: 0 12px; border-radius: 14px;
+  background: var(--rw-sand); color: var(--rw-navy); font: 600 1.25rem/1 var(--font-display); font-variation-settings: "SOFT" 100;
+}
+.cur-panel__share { margin-top: 1rem; }
+.cur-panel__share .btn { margin-left: -0.75rem; }
+.cur-panel__card {
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: var(--r-xl);
+  background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair);
+}
+.cur-panel__card > * + * { margin-top: 0.9rem; }
+.cur-panel__ask { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+.cur-facts { margin: 0; }
+.cur-facts:not(:has(> :not([hidden]))) { display: none; }
+.cur-facts > div { padding: 0.6rem 0; border-bottom: 1px solid var(--rw-hair); }
+.cur-facts dt { font: 700 0.875rem/1.3 var(--font-text); color: var(--rw-gold-ink); }
+.cur-facts dd { margin: 0.2rem 0 0; color: var(--rw-navy); }
+.cur-panel__card .link-arrow { font-size: var(--sc-t-sm); }
+
+/* ---- the school day ---- */
+.cur-day {
+  max-width: 64rem; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); border-radius: var(--r-xl);
+  background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair);
+}
+.cur-day__ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.cur-day__end { display: grid; gap: 6px; align-content: start; }
+.cur-day__end--close { justify-items: end; text-align: right; }
+.cur-day__time {
+  color: var(--rw-navy); font: 600 clamp(2.5rem, 1.7rem + 3.4vw, 4.5rem)/1 var(--font-display);
+  font-variation-settings: "SOFT" 100; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; white-space: nowrap;
+}
+.cur-day__time small { font: 700 max(15px, 0.36em)/1 var(--font-text); letter-spacing: 0.06em; vertical-align: 0.15em; }
+.cur-day__what { font: 600 var(--sc-t-sm)/1.35 var(--font-text); color: var(--rw-ink-soft); }
+.cur-day__ribbon {
+  position: relative; display: flex; height: 16px; margin-top: 1.25rem; border-radius: var(--r-pill); overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--rw-hair-strong);
+}
+.cur-day__ribbon > span { flex: 1; }
+.cur-day__ribbon > span:nth-child(1) { background: var(--tone-morning); }
+.cur-day__ribbon > span:nth-child(2) { background: var(--tone-morning-2); }
+.cur-day__ribbon > span:nth-child(3) { background: var(--tone-noon); }
+.cur-day__ribbon > span:nth-child(4) { background: var(--tone-afternoon); }
+.cur-day__ribbon > span:nth-child(5) { background: var(--tone-latesun); }
+.cur-day__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1.5rem; margin: 1.5rem 0 0; }
+.cur-day__more:not(:has(> :not([hidden]))) { display: none; }
+.cur-day__more dt { font: 700 0.875rem/1.3 var(--font-text); color: var(--rw-gold-ink); }
+.cur-day__more dd { margin: 0.2rem 0 0; }
+.cur-day__ask {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rw-hair);
+}
+.cur-day__ask h3 { font-size: var(--sc-t-h3); }
+.cur-day__ask p { margin-top: 0.35rem; font-size: var(--sc-t-sm); }
+.cur-day__pic { max-width: 64rem; margin-top: 1.5rem; }
+
+/* ---- finder ---- */
+.cur-finder__p { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); max-width: 44ch; margin-bottom: 0.5rem; }
+
+/* ---- responsive ---- */
+@media (max-width: 899.98px) {
+  .tband__grid .cur-ladder { width: 100%; }
+  .cur-panel__grid { grid-template-columns: minmax(0, 1fr); }
+  .cur-day__more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599.98px) {
+  .tband__acts .btn { width: 100%; }
+  .cur-tabs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cur-tab { min-height: 68px; padding: 0.6rem 0.9rem; min-width: 0; white-space: normal; }
+  .cur-tab__name { overflow-wrap: anywhere; font-size: 1.1875rem; }
+  .cur-tab__cls { font-size: 14px; }
+  html[lang="ta"] .cur-tab__cls { font-size: 15px; }
+  .cur-tab[aria-selected="true"]::after { display: none; }
+  .cur-panel__classes > li { min-width: 48px; height: 48px; font-size: 1.125rem; }
+  .cur-day__more { grid-template-columns: minmax(0, 1fr); }
+  .cur-day__ask .btn { width: 100%; }
+  .tband__grid .cur-ladder { display: none; } /* phones: the stage cards below do this job; the first screen stays short */
+}
+@media (max-width: 599.98px) { body[data-page="curriculum"] .ph { aspect-ratio: 4 / 3; } }
+/* one badge per stage is enough: the level word keeps the dotted outline only */
+html[data-review] body[data-page="curriculum"] .cur-panel__level[data-draft]::before { display: none; }

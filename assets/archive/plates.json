@@ -1,0 +1,248 @@
+{
+  "_about": "Archive prints for the Rightway v3 prototype. One entry per school video (V01–V10). The images are YouTube PREVIEW thumbnails (480 × 360, letterboxed), for layout only: the final still is chosen from each original file once the school sends it. Render with <figure class=\"print\" data-print=\"V10\" data-use=\"<page key>\"></figure>; common.js reads this file, applies the crop, blur, plate and the use rules below. Sources: reports 02, 03 (§2 date label, §4 Our Years), 04 (stops 2, 4, 6, footage map), 05 (§2.4, §3.2, §4.2).",
+  "_rules": [
+    "Plates show the school year or confirmed event date, never the upload date, never an ordinal ('5th', '12th').",
+    "CBSE-era material (2022–23 / 2023) carries the era note 'filmed when the school followed CBSE'.",
+    "Where an earlier name is visible, add the name note (wording: school to approve).",
+    "V06 and V09 are never on the home walk together. Home uses V10 on the corridor (Stop 2), so V09 may appear at Stop 6.",
+    "V08 is never on home; on Islamic Education it is a small print under 320 CSS px.",
+    "V01 is a still only, once the school confirms it is the Correspondent, with the slide text and lectern cropped out: impossible on this thumbnail, so review-only.",
+    "V05's thumbnail IS the breaking stunt: never use it anywhere.",
+    "V02 (old sign, aerial assembly) appears only in Our Years.",
+    "V06's thumbnail shows a legible '5th': never on home; in Our Years review-only.",
+    "No still is ever enlarged beyond its own pixels (nativeWidth below is the CSS max at DPR 1).",
+    "Faith items (V07 Qirat, V08 hadith, V09 Arabic song) play only through the listening view, opt-in and whole, and only once the school confirms the recording is complete. They are never embedded as YouTube films.",
+    "YouTube embeds show the video's own title, so videos whose YouTube title carries an event number or that must be retitled first are review-only as embeds."
+  ],
+  "_useKeys": ["home", "about", "curriculum", "academics", "islamic-education", "activities", "achievements", "faculty", "admissions", "contact", "our-years", "events", "privacy", "glance", "components"],
+  "_fields": {
+    "plate": "English plate text: What · When [· era] [· name note]",
+    "plateTa": "Tamil DRAFT plate (to be written by the Tamil writer)",
+    "alt": "Description of what is seen; common.js appends ', ' + plate to make the accessible name",
+    "crop": "ratio (CSS aspect-ratio of the visible picture), position (object-position) and nativeWidth (px of real picture inside the thumbnail)",
+    "blur": "privacy blur boxes (ID cards) in % of the cropped picture",
+    "uses.allowed": "page keys where the print may be shown publicly",
+    "uses.review": "page keys where it may be shown in review mode only (with the reason)",
+    "embed": "ok | review-only | never — for click-to-load YouTube films"
+  },
+  "videos": {
+    "V01": {
+      "file": "assets/archive/V01_JHqQVOWAux4.jpg",
+      "youtube": "JHqQVOWAux4",
+      "duration": "14 min",
+      "what": "Annual Day",
+      "when": "2025–26",
+      "era": null,
+      "nameNote": null,
+      "plate": "Annual Day · 2025–26",
+      "plateTa": "ஆண்டு விழா · 2025–26",
+      "alt": "An elder in white with a white cap, seated on stage with a microphone",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "uses": {
+        "allowed": [],
+        "review": {
+          "home": "Stop 6 still only once the school confirms it is the Correspondent; the lectern and slide text must be cropped out, which this thumbnail cannot do",
+          "about": "Still of the Correspondent only once he is confirmed and approves it; lectern and slide text cropped from the original file",
+          "faculty": "Still of the Correspondent only once he is confirmed and approves it; lectern and slide text cropped from the original file",
+          "our-years": "Listed under 2025–26; the film goes public only once watched, retitled, captioned and described"
+        }
+      },
+      "embed": "review-only",
+      "embedWhy": "The YouTube title shows '12th Annual Day' and the film must be watched, retitled, captioned and described first",
+      "notes": ["YouTube title names the Correspondent, Alhaj Abdul Azeez; the school confirms before use."]
+    },
+    "V02": {
+      "file": "assets/archive/V02_qyeH8cMDLl0.jpg",
+      "youtube": "qyeH8cMDLl0",
+      "duration": "13 min",
+      "what": "Morning assembly, seen from above",
+      "when": "2022–23",
+      "era": "filmed when the school followed CBSE",
+      "nameNote": "The sign shows our earlier name",
+      "plate": "Morning assembly, seen from above · 2022–23 · filmed when the school followed CBSE · The sign shows our earlier name",
+      "plateTa": "மேலிருந்து காணும் காலைக் கூட்டம் · 2022–23 · பள்ளி CBSE பாடத்திட்டத்தைப் பின்பற்றியபோது படமாக்கப்பட்டது · பெயர்ப்பலகையில் எங்கள் முந்தைய பெயர் உள்ளது",
+      "alt": "An aerial view of students in purple uniforms standing in rows for assembly in front of the school building",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "uses": {
+        "allowed": ["our-years", "components"],
+        "review": {}
+      },
+      "embed": "ok",
+      "embedWhy": "Profile film; YouTube title shows the earlier name and 'CBSE' — keep the plate's era and name notes beside it",
+      "notes": ["Never on home (old sign). The van in the frame does not confirm a transport service."]
+    },
+    "V03": {
+      "file": "assets/archive/V03_fu6XE-TJ0bA.jpg",
+      "youtube": "fu6XE-TJ0bA",
+      "duration": "3 min",
+      "what": "A student presents her science project",
+      "when": "2023",
+      "era": "filmed when the school followed CBSE",
+      "nameNote": null,
+      "plate": "A student presents her science project · 2023 · filmed when the school followed CBSE",
+      "plateTa": "ஒரு மாணவி தன் அறிவியல் திட்டத்தை விளக்குகிறார் · 2023 · பள்ளி CBSE பாடத்திட்டத்தைப் பின்பற்றியபோது படமாக்கப்பட்டது",
+      "alt": "A girl in a hijab and checked uniform explains a pink three-panel science board with her hands",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [ { "left": 20.5, "top": 62, "width": 7, "height": 16 } ],
+      "uses": {
+        "allowed": ["home", "academics", "our-years", "components"],
+        "review": {}
+      },
+      "embed": "ok",
+      "embedWhy": "Short film; 720p source, keep it small",
+      "notes": ["Always small (720p source). Never a caption for the national-level block; she is never named or shown as the entrant. Do not reproduce the project title."]
+    },
+    "V04": {
+      "file": "assets/archive/V04_m3JZsS3npWE.jpg",
+      "youtube": "m3JZsS3npWE",
+      "duration": "7 min",
+      "what": "Silambam at the Annual Day",
+      "when": "2022–23",
+      "era": "filmed when the school followed CBSE",
+      "nameNote": null,
+      "plate": "Silambam at the Annual Day · 2022–23 · filmed when the school followed CBSE",
+      "plateTa": "ஆண்டு விழாவில் சிலம்பம் · 2022–23 · பள்ளி CBSE பாடத்திட்டத்தைப் பின்பற்றியபோது படமாக்கப்பட்டது",
+      "alt": "A girl in a black hijab and white top swings a ribboned Silambam staff on stage",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "uses": {
+        "allowed": ["home", "activities", "our-years", "components"],
+        "review": {}
+      },
+      "embed": "review-only",
+      "embedWhy": "The YouTube title shows '9th Annual Day'",
+      "notes": ["The preview is motion-blurred: keep it small. The school approves how she is framed. No slow motion."]
+    },
+    "V05": {
+      "file": "assets/archive/V05_nEqrlBRlGRQ.jpg",
+      "youtube": "nEqrlBRlGRQ",
+      "duration": "11 min",
+      "what": "Karate at the Annual Day",
+      "when": "2025–26",
+      "era": null,
+      "nameNote": null,
+      "plate": "Karate at the Annual Day · 2025–26",
+      "plateTa": "ஆண்டு விழாவில் கராத்தே · 2025–26",
+      "alt": "Karate display on the Annual Day stage",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "thumbnail": false,
+      "uses": {
+        "allowed": [],
+        "review": {}
+      },
+      "embed": "review-only",
+      "embedWhy": "The YouTube title shows '12th Annual Day' and the film includes the breaking stunt; its thumbnail must never be shown",
+      "notes": ["The thumbnail IS the breaking stunt: never show it. A calm moment is chosen from the original file, if one exists."]
+    },
+    "V06": {
+      "file": "assets/archive/V06_a4IbTK9pV3c.jpg",
+      "youtube": "a4IbTK9pV3c",
+      "duration": "65 min",
+      "what": "Sports Meet and KG Graduation",
+      "when": "12 January 2019",
+      "era": null,
+      "nameNote": "The banner shows our earlier name",
+      "plate": "Sports Meet and KG Graduation · 12 January 2019 · The banner shows our earlier name",
+      "plateTa": "விளையாட்டு விழாவும் மழலையர் பட்டமளிப்பும் · 12 ஜனவரி 2019 · பதாகையில் எங்கள் முந்தைய பெயர் உள்ளது",
+      "alt": "A row of kindergarten children in black gowns, yellow stoles and caps on a stage",
+      "crop": { "ratio": "480 / 216", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "uses": {
+        "allowed": [],
+        "review": {
+          "our-years": "The preview shows a legible '5th' on the banner and an 'Exit Full Screen' bar; the final still is chosen from the original file with no legible number"
+        }
+      },
+      "embed": "review-only",
+      "embedWhy": "The YouTube title shows '5th Sports Meet'",
+      "notes": ["Never on home (the '5th' sits at the children's head height). If ever used on the walk, V09 is dropped from Stop 6."]
+    },
+    "V07": {
+      "file": "assets/archive/V07_6rU2wcdPy5Y.jpg",
+      "youtube": "6rU2wcdPy5Y",
+      "duration": "9 min",
+      "what": "Annual Day",
+      "when": "2025–26",
+      "era": null,
+      "nameNote": null,
+      "plate": "Annual Day · 2025–26",
+      "plateTa": "ஆண்டு விழா · 2025–26",
+      "alt": "Two small children in white robes and red-and-white headdresses seated on stage, one holding a microphone, with guests seated behind",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "uses": {
+        "allowed": ["home", "islamic-education", "about", "our-years", "components"],
+        "review": {}
+      },
+      "embed": "never",
+      "embedWhy": "Faith content (Qirat) and the Tamil Thai Vazhthu play only in the listening view, whole, once the school confirms each is complete",
+      "notes": ["Picture only on home (Stop 6). Adult guests: crop them out of the final still or record their consent."]
+    },
+    "V08": {
+      "file": "assets/archive/V08_qrdBVwhbYG4.jpg",
+      "youtube": "qrdBVwhbYG4",
+      "duration": "1 min",
+      "what": "Hadith by heart, UKG",
+      "when": "2025–26",
+      "era": null,
+      "nameNote": "The logo shows our earlier name",
+      "plate": "Hadith by heart, UKG · 2025–26 · The logo shows our earlier name",
+      "plateTa": "மனனமாக ஹதீஸ், UKG · 2025–26 · சின்னத்தில் எங்கள் முந்தைய பெயர் உள்ளது",
+      "alt": "A small boy in a white cap and checked shirt recites in a classroom",
+      "crop": { "ratio": "202 / 360", "position": "50% 50%", "nativeWidth": 202 },
+      "blur": [],
+      "uses": {
+        "allowed": ["islamic-education", "components"],
+        "review": {}
+      },
+      "embed": "never",
+      "embedWhy": "Hadith plays only in the Islamic Education listening room, whole, with the family's consent",
+      "notes": ["Never on home. Small print only (under 320 CSS px; this crop is 202 px). One identifiable child: highest privacy sensitivity."]
+    },
+    "V09": {
+      "file": "assets/archive/V09_g0S0PbHZ2FY.jpg",
+      "youtube": "g0S0PbHZ2FY",
+      "duration": "5 min",
+      "what": "Arabic song, Grade 6–7 boys",
+      "when": "Annual Day · 2025–26",
+      "era": null,
+      "nameNote": null,
+      "plate": "Arabic song, Grade 6–7 boys · Annual Day · 2025–26",
+      "plateTa": "அரபுப் பாடல், 6–7ஆம் வகுப்பு மாணவர்கள் · ஆண்டு விழா · 2025–26",
+      "alt": "Boys in white with black waistcoats perform an Arabic song on stage, arms raised behind the lead singer",
+      "crop": { "ratio": "16 / 9", "position": "50% 50%", "nativeWidth": 480 },
+      "blur": [],
+      "uses": {
+        "allowed": ["home", "islamic-education", "our-years", "components"],
+        "review": {}
+      },
+      "embed": "never",
+      "embedWhy": "A listening-room item, played whole on Islamic Education; never a trimmed clip",
+      "notes": ["Home Stop 6 only because V06 is not used at Stop 2 (V06 and V09 never together). Never the landing of any 'then and now' pair."]
+    },
+    "V10": {
+      "file": "assets/archive/V10_3u1Vl2EPfAM.jpg",
+      "youtube": "3u1Vl2EPfAM",
+      "duration": "37 min",
+      "what": "World Arabic Day",
+      "when": "2018–19",
+      "era": null,
+      "nameNote": null,
+      "plate": "World Arabic Day · 2018–19",
+      "plateTa": "உலக அரபு மொழி தினம் · 2018–19",
+      "alt": "A small boy in a white cap speaks at a microphone outdoors under trees; an elder in white bends beside the stand",
+      "crop": { "ratio": "480 / 213", "position": "50% 30.6%", "nativeWidth": 480 },
+      "blur": [ { "left": 73, "top": 82, "width": 8, "height": 14 } ],
+      "uses": {
+        "allowed": ["home", "islamic-education", "our-years", "components"],
+        "review": {}
+      },
+      "embed": "ok",
+      "embedWhy": "YouTube title shows the earlier name ('Rightway Islamic School'); the burned-in title is cropped from the print",
+      "notes": ["The crop removes the burned-in title and logo; his ID card is blurred. Consent for the elders is recorded before launch."]
+    }
+  }
+}

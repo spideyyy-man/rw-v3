@@ -1,0 +1,54 @@
+/* Rightway v3 · academics.css — page-only styles for Academics. Shared parts live in base.css. */
+
+
+/* ---- how children learn ---- */
+.aca-learn__pic { margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem); }
+.aca-learn { align-items: center; }
+.aca-learn .sec__head { margin-bottom: 1.5rem; }
+.aca-words { max-width: 40rem; }
+.aca-words__lead {
+  color: var(--rw-navy); font: 500 clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem)/1.35 var(--font-display); font-variation-settings: "SOFT" 100;
+}
+html[lang="ta"] .aca-words__lead:not([lang="en"]) { font: 600 calc(clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem) * 0.8)/1.5 var(--font-ta-head); }
+.aca-words__p { margin-top: 1.25rem; color: var(--rw-ink-soft); max-width: 52ch; }
+.aca-film { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+.aca-film li { padding: 4px 12px; border-radius: var(--r-pill); border: 1px dashed var(--rw-input); font: 600 15px/1.4 var(--font-text); }
+
+.aca-stat {
+  justify-self: end; width: min(100%, 22rem); padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); border-radius: var(--r-xl);
+  background: var(--rw-navy); color: var(--rw-ivory); box-shadow: var(--e3, var(--e1));
+  --fg: var(--rw-ivory); --link: var(--rw-gold-300); --focus: var(--rw-gold-300);
+}
+.aca-stat__n { font: 600 clamp(3.5rem, 2.6rem + 3.5vw, 5.5rem)/1 var(--font-display); font-variation-settings: "SOFT" 100; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.aca-stat__p { margin-top: 0.5rem; color: var(--rw-on-dark); font-size: var(--sc-t-sm); line-height: 1.5; }
+.aca-stat .link-arrow { margin-top: 0.75rem; color: var(--rw-gold-300); }
+.aca-stat__more { margin-top: 0.75rem; }
+
+/* ---- science: the national-level box, then the archive print as a separate block ---- */
+.aca-sci { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+.aca-nat {
+  grid-column: 1; display: grid; gap: 0.9rem; padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); border-radius: var(--r-xl);
+  background: var(--rw-white); color: var(--rw-navy); text-decoration: none;
+  box-shadow: var(--e1), 0 0 0 1px var(--rw-hair), inset 0 4px 0 var(--rw-blue);
+}
+.aca-nat:hover { box-shadow: var(--e1), 0 0 0 1.5px var(--rw-navy), inset 0 4px 0 var(--rw-blue); }
+.aca-nat__top { display: inline-flex; align-items: center; gap: 10px; }
+.aca-nat__level { font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .aca-nat__level:not([lang="en"]) { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.aca-nat__what { font: 600 var(--sc-t-2xl)/1.08 var(--font-display); font-variation-settings: "SOFT" 100; max-width: 16ch; letter-spacing: -0.01em; }
+html[lang="ta"] .aca-nat__what:not([lang="en"]) { font: 600 calc(var(--sc-t-2xl) * 0.8)/1.3 var(--font-ta-head); }
+.aca-nat__go { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; color: var(--rw-blue); text-decoration: underline; text-underline-offset: 0.22em; }
+.aca-nat__p { grid-column: 1; margin-top: 1rem; max-width: 52ch; color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+.aca-archive { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding: 0 0 0 clamp(2rem, 1rem + 4vw, 5rem); border-top: 0; border-left: 1px solid var(--rw-hair-strong); max-width: calc(360px + 2 * 16px + 2px + 5rem); }
+.aca-archive .archive__note { max-width: 40ch; }
+
+@media (max-width: 899.98px) {
+  .aca-stat { justify-self: start; width: 100%; }
+  .aca-sci { grid-template-columns: minmax(0, 1fr); }
+  .aca-archive { grid-column: 1; grid-row: auto; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); padding: clamp(1.25rem, 1rem + 1vw, 2rem) 0 0; border-left: 0; border-top: 1px solid var(--rw-hair-strong); max-width: none; }
+}
+@media (max-width: 599.98px) {
+  .tband__acts .btn { width: 100%; }
+}
+.astrip .dot--academic { box-shadow: 0 0 0 1.5px var(--rw-ivory); }
+@media (max-width: 599.98px) { body[data-page="academics"] .ph { aspect-ratio: 4 / 3; } }

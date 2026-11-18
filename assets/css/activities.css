@@ -1,0 +1,73 @@
+/* Rightway v3 · activities.css — page-only styles for Extracurriculars & Facilities. Shared parts live in base.css. */
+
+
+.astrip .dot--activity { box-shadow: 0 0 0 1.5px var(--rw-ivory); }
+
+/* ---- the activity grid: Silambam wide (with its 2022–23 print), Arts & Creativity full ---- */
+.act-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.75rem + 1vw, 1.5rem); align-items: stretch; }
+.act-card {
+  position: relative; display: grid; gap: 1.5rem; padding: clamp(1.25rem, 1rem + 1vw, 2rem); border-radius: var(--r-xl);
+  background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); color: var(--rw-navy);
+  scroll-margin-top: calc(var(--hdr-h) + 16px);
+}
+.act-card::before { content: ""; position: absolute; left: clamp(1.25rem, 1rem + 1vw, 2rem); top: 0; width: 48px; height: 4px; border-radius: 0 0 4px 4px; background: var(--rw-red); }
+.act-card--wide { grid-column: span 2; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.act-card--full { grid-column: 1 / -1; }
+.act-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; min-width: 0; height: 100%; }
+.act-card__head .act-card__sum { margin-top: -0.1rem; }
+.act-card__cat { display: inline-flex; align-items: center; gap: 8px; font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .act-card__cat span:not([lang="en"]) { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.act-card h3 { font-size: var(--sc-t-xl); line-height: 1.12; }
+html[lang="ta"] .act-card h3:not([lang="en"]) { font-size: calc(var(--sc-t-xl) * 0.8); line-height: 1.3; }
+.act-card__sum { font: 600 var(--sc-t-sm)/1.4 var(--font-text); color: var(--rw-navy); }
+.act-card__p { color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.6; max-width: 46ch; }
+.act-facts { margin: 0.25rem 0 0; width: 100%; }
+.act-facts:not(:has(> :not([hidden]))) { display: none; }
+.act-facts > div { padding: 0.5rem 0; border-top: 1px solid var(--rw-hair); }
+.act-facts dt { font: 700 0.875rem/1.3 var(--font-text); color: var(--rw-gold-ink); }
+.act-facts dd { margin: 0.15rem 0 0; }
+.act-card__film, .act-card__still { width: 100%; }
+.act-card__acts { margin-top: auto; padding-top: 0.75rem; }
+.act-card__archive { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; justify-items: start; min-width: 0; }
+.act-card__archive .label { margin: 0; }
+.act-card__head, .act-card__rest { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; width: 100%; }
+.act-card__rest { flex: 1; }
+.act-card--full .act-card__body { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1rem clamp(1.5rem, 1rem + 3vw, 4rem); align-items: start; }
+.act-card--full .act-card__acts { margin-top: 0.25rem; padding-top: 0; }
+.act-none { padding: 1.25rem; border-radius: var(--r-lg); background: var(--rw-white); box-shadow: 0 0 0 1px var(--rw-hair); }
+.sec--sand .act-card, .sec--sand .act-none { background: var(--rw-white); }
+
+/* ---- Wushu and Grappling: national level, its own box ---- */
+.act-natwrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 1rem + 3vw, 4.5rem); align-items: start; }
+.act-nat {
+  display: grid; gap: 0.9rem; padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); border-radius: var(--r-xl);
+  background: var(--rw-white); color: var(--rw-navy); text-decoration: none;
+  box-shadow: var(--e1), 0 0 0 1px var(--rw-hair), inset 0 4px 0 var(--rw-red);
+}
+.act-nat:hover { box-shadow: var(--e1), 0 0 0 1.5px var(--rw-navy), inset 0 4px 0 var(--rw-red); }
+.act-nat__top { display: inline-flex; align-items: center; gap: 10px; }
+.act-nat__level { font: 700 var(--sc-t-xs)/1.3 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--rw-gold-ink); }
+html[lang="ta"] .act-nat__level:not([lang="en"]) { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.act-nat__what { font: 600 var(--sc-t-2xl)/1.08 var(--font-display); font-variation-settings: "SOFT" 100; letter-spacing: -0.01em; }
+html[lang="ta"] .act-nat__what:not([lang="en"]) { font: 600 calc(var(--sc-t-2xl) * 0.8)/1.3 var(--font-ta-head); }
+.act-nat__go { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; color: var(--rw-blue); text-decoration: underline; text-underline-offset: 0.22em; }
+.act-nat__p { margin-top: 1rem; max-width: 52ch; color: var(--rw-ink-soft); font-size: var(--sc-t-sm); line-height: 1.55; }
+
+@media (max-width: 1099.98px) {
+  .act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .act-card--wide { grid-column: 1 / -1; }
+}
+@media (max-width: 899.98px) {
+  .act-natwrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 699.98px) {
+  .act-grid { grid-template-columns: minmax(0, 1fr); }
+  .act-card--wide { grid-template-columns: minmax(0, 1fr); }
+  .act-card--full .act-card__body { display: flex; }
+}
+@media (max-width: 599.98px) {
+  .tband__acts .btn { width: 100%; }
+  body[data-page="activities"] .ph { aspect-ratio: 4 / 3; }
+}
+/* one badge per card is enough: the description keeps the dotted outline only */
+html[data-review] body[data-page="activities"] .act-card__p[data-draft]::before { display: none; }

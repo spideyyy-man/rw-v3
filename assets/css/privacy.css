@@ -1,0 +1,44 @@
+/* Rightway v3 · privacy.css: page-only styles. Shared parts live in base.css. */
+
+.pv-jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.pv-draft { margin-top: 1.5rem; max-width: 52rem; }
+.pv-draft b { color: var(--rw-navy); }
+
+/* policy items: heading left, text right (laptop); stacked (phone) */
+.pv-items { display: grid; max-width: 64rem; border-top: 1px solid var(--rw-hair-strong); }
+.pv-item { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0.5rem 2.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--rw-hair); }
+.pv-item h3 { font-size: var(--sc-t-lg); line-height: 1.35; padding-top: 0.1rem; }
+html[lang="ta"] .pv-item h3:not([lang="en"]) { font-size: 1.0625rem; }
+.pv-item__body { max-width: 62ch; color: var(--rw-ink-soft); }
+.pv-item__body > * + * { margin-top: 0.75rem; }
+.pv-item--key { position: relative; }
+.pv-item--key::before { content: ""; position: absolute; left: 0; top: -1px; width: 3.5rem; height: 3px; background: var(--rw-gold); }
+.pv-small { font-size: var(--sc-t-xs); color: var(--rw-ink-soft); line-height: 1.55; }
+.pv-acts { margin-top: 1rem !important; }
+.pv-acts .btn { overflow-wrap: anywhere; }
+.pv-item.rw-supply { padding-inline: 1rem; }
+
+/* accessibility */
+.pv-a11y { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: start; }
+.pv-sub { font-size: var(--sc-t-h3); margin-bottom: 1rem; }
+.pv-ticks { margin-bottom: 2.25rem; }
+.pv-ticks li { color: var(--rw-ink-soft); }
+.pv-limits { display: grid; gap: 0.6rem; }
+.pv-limits li { position: relative; padding-left: 1.5rem; color: var(--rw-ink-soft); line-height: 1.5; }
+.pv-limits li::before { content: ""; position: absolute; left: 0.2rem; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--rw-gold); }
+.pv-limits + .pv-small { margin-top: 1rem; }
+.pv-side { display: grid; gap: 1.25rem; }
+.pv-try, .pv-help { padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: var(--r-xl); background: var(--rw-white); box-shadow: var(--e1), 0 0 0 1px var(--rw-hair); }
+.pv-try > * + *, .pv-help > * + * { margin-top: 0.75rem; }
+.pv-try__h { font-size: var(--sc-t-lg); line-height: 1.3; }
+.pv-try .prefs { margin-top: 1rem; }
+.pv-help__acts { display: grid; gap: 0.6rem; margin-top: 1.1rem !important; }
+.pv-mail { font-size: 0.9375rem; overflow-wrap: anywhere; padding-inline: 1rem; }
+
+@media (max-width: 899.98px) {
+  .pv-a11y { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767.98px) {
+  .pv-item { grid-template-columns: minmax(0, 1fr); padding: 1.15rem 0; }
+  .pv-jump .btn { flex: 1 1 auto; }
+}
